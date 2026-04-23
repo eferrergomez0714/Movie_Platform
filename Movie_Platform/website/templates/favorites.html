@@ -1,0 +1,35 @@
+{% extends "base.html"%} 
+{% block title%} Favorites {% endblock %} {% block
+content%}
+</br>
+<h3>My favorites</h3>
+{% if favorites %}
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th scope="col">Title</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for row in favorites %}
+    <tr>
+      <td>{{row.title}}</td>
+      <td>
+        <form action="/remove_favorite" method="POST" style="display: inline">
+          <input type="hidden" name="favorite_title" value="{{ row.title }}" />
+          <button class="btn btn-primary" type="submit">Remove</button>
+        </form>
+        <button class="btn btn-info" onclick="seeDetails('{{row.movieid}}')">Details</button>
+        <button class="btn btn-success" onclick="buyMovie('{{row.movieid}}', '{{row.title}}', '{{row.type}}', '{{row.price}}')">Buy</button>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<br />
+<h5>No favorites saved yet :(</h5>
+<button class="btn btn-primary" onclick="window.location.href='/'">
+  Search Movies
+</button>
+{% endif %} {% endblock %}
